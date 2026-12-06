@@ -1,6 +1,6 @@
 package mos6502
 
-import "github.com/andrewthecodertx/go-6502-emulator/pkg/mos6502/instructions"
+import "go-6502-emulator/pkg/mos6502/instructions"
 
 // This file contains wrapper methods that delegate to the instruction implementations.
 // These methods satisfy the instruction map signatures which expect *CPU methods.

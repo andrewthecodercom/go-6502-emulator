@@ -135,7 +135,7 @@ func (c *BaseCPU) Reset() {
 func (c *BaseCPU) HandleNMI() {
 	c.Push(byte(c.PC >> 8))
 	c.Push(byte(c.PC))
-	c.Push(c.Status)
+	c.Push((c.Status &^ FlagBreak) | FlagUnused)
 	c.SetFlag(FlagInterruptDisable, true)
 
 	if c.Variant.ClearsDecimalOnInterrupt() {
@@ -157,7 +157,7 @@ func (c *BaseCPU) HandleNMI() {
 func (c *BaseCPU) HandleIRQ() {
 	c.Push(byte(c.PC >> 8))
 	c.Push(byte(c.PC))
-	c.Push(c.Status)
+	c.Push((c.Status &^ FlagBreak) | FlagUnused)
 	c.SetFlag(FlagInterruptDisable, true)
 
 	if c.Variant.ClearsDecimalOnInterrupt() {

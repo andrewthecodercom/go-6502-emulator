@@ -56,11 +56,7 @@ memory-mapped I/O
 ## Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/andrewthecodertx/go-6502-emulator.git
-cd go-6502-emulator
-
-# Run tests to verify installation
+# Run tests from the repository root
 go test ./...
 ```
 
@@ -68,10 +64,12 @@ go test ./...
 
 ### Using the CPUs in Your Project
 
-Add the module to your project:
+Add a local `replace` directive in your project's `go.mod`:
 
-```bash
-go get github.com/andrewthecodertx/go-6502-emulator
+```go
+require go-6502-emulator v0.0.0
+
+replace go-6502-emulator => /path/to/go-6502-emulator
 ```
 
 ### Basic Example - MOS6502
@@ -80,7 +78,7 @@ go get github.com/andrewthecodertx/go-6502-emulator
 package main
 
 import (
-    "github.com/andrewthecodertx/go-6502-emulator/pkg/mos6502"
+    "go-6502-emulator/pkg/mos6502"
 )
 
 // SimpleRAM implements a basic 64KB memory
@@ -131,7 +129,7 @@ func main() {
 package main
 
 import (
-    "github.com/andrewthecodertx/go-6502-emulator/pkg/wdc65c02"
+    "go-6502-emulator/pkg/wdc65c02"
 )
 
 func main() {
@@ -165,7 +163,7 @@ The `Bus` interface allows you to implement custom memory behavior:
 package main
 
 import (
-    "github.com/andrewthecodertx/go-6502-emulator/pkg/core"
+    "go-6502-emulator/pkg/core"
 )
 
 // MemoryMapper with ROM and RAM regions
@@ -315,10 +313,7 @@ Tests are located alongside the code they test:
 This is a library package, not a standalone executable. To use it in your project:
 
 ```bash
-# Import in your Go code
-go get github.com/andrewthecodercom/go-6502-emulator
-
-# Or if developing locally
+# Tidy dependencies when developing locally
 go mod tidy
 ```
 

@@ -1,7 +1,7 @@
 package wdc65c02
 
 import (
-	"github.com/andrewthecodertx/go-6502-emulator/pkg/wdc65c02/instructions"
+	"go-6502-emulator/pkg/wdc65c02/instructions"
 )
 
 // Wrapper methods that delegate to the instructions package

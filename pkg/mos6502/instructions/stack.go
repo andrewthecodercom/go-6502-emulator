@@ -1,6 +1,6 @@
 package instructions
 
-import "github.com/andrewthecodertx/go-6502-emulator/pkg/core"
+import "go-6502-emulator/pkg/core"
 
 // Stack instructions for NMOS 6502
 

@@ -249,7 +249,7 @@ func TestHandleNMI(t *testing.T) {
 		cpu := NewBaseCPU(bus, VariantNMOS)
 		cpu.PC = 0x1234
 		cpu.SP = 0xFF
-		cpu.Status = 0x00
+		cpu.Status = FlagBreak // B flag set; NMI must push B=0, U=1
 		cpu.SetFlag(FlagDecimal, true) // Set decimal mode
 		cpu.NMIPending = true
 
@@ -270,6 +270,12 @@ func TestHandleNMI(t *testing.T) {
 		}
 		if bus.memory[0x01FE] != 0x34 {
 			t.Errorf("Expected PC low 0x34 on stack, got 0x%02X", bus.memory[0x01FE])
+		}
+		if bus.memory[0x01FD]&FlagBreak != 0 {
+			t.Errorf("Expected B flag clear on stack for NMI, got 0x%02X", bus.memory[0x01FD])
+		}
+		if bus.memory[0x01FD]&FlagUnused == 0 {
+			t.Errorf("Expected Unused flag set on stack for NMI, got 0x%02X", bus.memory[0x01FD])
 		}
 
 		// Check I flag set
@@ -318,7 +324,7 @@ func TestHandleIRQ(t *testing.T) {
 		cpu := NewBaseCPU(bus, VariantNMOS)
 		cpu.PC = 0x5678
 		cpu.SP = 0xFF
-		cpu.Status = 0x00
+		cpu.Status = FlagBreak // B flag set; IRQ must push B=0, U=1
 		cpu.SetFlag(FlagDecimal, true)
 		cpu.IRQPending = true
 
@@ -339,6 +345,12 @@ func TestHandleIRQ(t *testing.T) {
 		}
 		if bus.memory[0x01FE] != 0x78 {
 			t.Errorf("Expected PC low 0x78 on stack, got 0x%02X", bus.memory[0x01FE])
+		}
+		if bus.memory[0x01FD]&FlagBreak != 0 {
+			t.Errorf("Expected B flag clear on stack for IRQ, got 0x%02X", bus.memory[0x01FD])
+		}
+		if bus.memory[0x01FD]&FlagUnused == 0 {
+			t.Errorf("Expected Unused flag set on stack for IRQ, got 0x%02X", bus.memory[0x01FD])
 		}
 
 		// Check I flag set
