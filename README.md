@@ -316,7 +316,7 @@ This is a library package, not a standalone executable. To use it in your projec
 
 ```bash
 # Import in your Go code
-go get github.com/andrewthecodertx/go-6502-emulator
+go get github.com/andrewthecodercom/go-6502-emulator
 
 # Or if developing locally
 go mod tidy
